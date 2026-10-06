@@ -38,6 +38,10 @@ resource "yandex_compute_instance" "app" {
     }
   }
 
+  secondary_disk {
+    disk_id = yandex_compute_disk.second_disk.id
+  }
+
   network_interface {
     subnet_id = yandex_vpc_subnet.subnet.id
     nat       = true
@@ -55,6 +59,14 @@ resource "yandex_compute_instance" "app" {
     env   = "test"
     owner = "derevyanko-11"
   }
+}
+
+resource "yandex_compute_disk" "second_disk" {
+  name     = "derevyanko-11-tf-seconde-disk"
+  zone     = "ru-central1-b"
+  size     = 10
+  type     = "network-hdd"
+  image_id = data.yandex_compute_image.base.id
 }
 
 output "app_ip" {
