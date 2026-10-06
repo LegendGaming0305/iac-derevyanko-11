@@ -99,6 +99,9 @@ echo "==> Файл настройки из шаблона"
 SSH_KEY=$(cat "$SSH_KEY_FILE")
 export APP_PORT GREETING SSH_KEY
 CLOUD_INIT="$SCRIPT_DIR/cloud-init.yaml"
+# envsubst принимает имена переменных буквально: раскрой мы их заранее,
+# подставлять было бы нечего.
+# shellcheck disable=SC2016
 envsubst '${APP_PORT} ${GREETING} ${SSH_KEY}' \
   < "$SCRIPT_DIR/cloud-init.tpl.yaml" > "$CLOUD_INIT"
 
@@ -146,19 +149,21 @@ echo "==> Сервер приложения (без публичного адр�
 create_vm "$PREFIX-app-1" "$ZONE_A" "$PREFIX-subnet-a" "private"
 
 echo "==> Целевая группа"
-TARGETS=""
+# Список аргументов собираем массивом: каждая пара «--target значение»
+# остаётся отдельными словами, а кавычки при вызове ничего не ломают.
+TARGETS=()
 for i in $(seq 1 "$WEB_COUNT"); do
   idx=$(( (i - 1) % 2 ))
   IP=$(yc compute instance get "$PREFIX-web-$i" --format json \
     | jq -r '.network_interfaces[0].primary_v4_address.address')
-  TARGETS="$TARGETS --target subnet-name=${SUBNETS[$idx]},address=$IP"
+  TARGETS+=(--target "subnet-name=${SUBNETS[$idx]},address=$IP")
 done
 
 if exists_tg "$PREFIX-tg"; then
-  # группа уже есть, то не добавляем только тех, кого в ней нет
+  # группа уже есть — пропускаем, новые машины в неё не добавляются
   skip "$PREFIX-tg"
 else
-  yc load-balancer target-group create --name "$PREFIX-tg" --labels "$LABELS" $TARGETS
+  yc load-balancer target-group create --name "$PREFIX-tg" --labels "$LABELS" "${TARGETS[@]}"
 fi
 
 echo "==> Балансировщик"

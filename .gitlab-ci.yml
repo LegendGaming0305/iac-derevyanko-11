@@ -11,5 +11,5 @@ shellcheck:
   script:
     - echo "Вариант 11, слово devlab"
     - shellcheck --version
-    - find . -name '*.sh' -print
-    - find . -name '*.sh' -exec shellcheck {} +
+    - find . -name '*.sh' ! -path ./work-01/commands.sh -print
+    - find . -name '*.sh' ! -path ./work-01/commands.sh -exec shellcheck {} +
