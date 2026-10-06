@@ -10,3 +10,7 @@ cloud-init.yaml
 # служебное
 *.log
 *.tmp
+
+*.tfstate
+*.tfstate.*
+.terraform/
