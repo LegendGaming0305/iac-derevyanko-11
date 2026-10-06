@@ -20,10 +20,12 @@ resource "yandex_compute_instance" "app" {
   zone        = "ru-central1-b"
   platform_id = "standard-v3"
 
+  allow_stopping_for_update = true
+
   resources {
     cores         = 2
     core_fraction = 20
-    memory        = 2
+    memory        = 4
   }
 
   scheduling_policy {
@@ -36,6 +38,10 @@ resource "yandex_compute_instance" "app" {
       size     = 20
       type     = "network-hdd"
     }
+  }
+
+  secondary_disk {
+    disk_id = yandex_compute_disk.second_disk.id
   }
 
   network_interface {
@@ -55,6 +61,14 @@ resource "yandex_compute_instance" "app" {
     env   = "test"
     owner = "derevyanko-11"
   }
+}
+
+resource "yandex_compute_disk" "second_disk" {
+  name     = "derevyanko-11-tf-seconde-disk"
+  zone     = "ru-central1-b"
+  size     = 10
+  type     = "network-hdd"
+  image_id = data.yandex_compute_image.base.id
 }
 
 output "app_ip" {
