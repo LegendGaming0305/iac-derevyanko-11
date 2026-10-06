@@ -1,0 +1,15 @@
+default:
+  tags:
+    - derevyanko-11
+
+stages:
+  - check
+
+shellcheck:
+  stage: check
+  image: koalaman/shellcheck-alpine:stable
+  script:
+    - echo "Вариант 11, слово devlab"
+    - shellcheck --version
+    - find . -name '*.sh' -print
+    - find . -name '*.sh' -exec shellcheck {} +
