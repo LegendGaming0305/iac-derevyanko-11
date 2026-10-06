@@ -5,10 +5,15 @@ PREFIX=${PREFIX:-derevyanko-11}
 
 drop() {
   local kind="$1" name
+  # $kind — это два слова, например «compute instance». Кавычки склеят их
+  # в одно имя команды и сломают вызов: разделение на слова здесь нужно.
+  # shellcheck disable=SC2086
   yc $kind list --format json \
     | jq -r ".[] | select(.name != null and (.name | startswith(\"$PREFIX\"))) | .name" \
     | while read -r name; do
         echo "Удаляю $kind $name"
+        # То же: $kind должен разделиться на подкоманды yc.
+        # shellcheck disable=SC2086
         yc $kind delete "$name"
       done
 }
@@ -50,6 +55,9 @@ for kind in "compute instance" "compute disk" "vpc address" "vpc subnet" \
     "load-balancer target-group"; do
   printf "%-42s " "$kind"
 
+  # $kind — несколько слов (подкоманды yc): разделение на слова здесь нужно,
+  # кавычки превратили бы «compute instance» в одно несуществующее имя команды.
+  # shellcheck disable=SC2086
   yc $kind list --format json \
     | jq -r "[.[] | select(.name != null and (.name | startswith(\"$PREFIX\")))] | length"
 done

@@ -1,0 +1,54 @@
+default:
+  tags:
+    - derevyanko-11
+
+stages:
+  - check
+  - stand
+
+shellcheck:
+  stage: check
+  image: koalaman/shellcheck-alpine:stable
+  script:
+    - echo "Вариант 11, слово devlab"
+    - shellcheck --version
+    - find . -name '*.sh' ! -path ./work-01/commands.sh -print
+    - find . -name '*.sh' ! -path ./work-01/commands.sh -exec shellcheck {} +
+
+.yc:
+  image: alpine:3.20
+  before_script:
+    - apk add --no-cache bash curl jq gettext openssh-keygen >/dev/null
+    - curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash -s -- -a -i /usr/local >/dev/null
+    - export PATH=/usr/local/bin:$PATH
+    - yc config profile create ci
+    - yc config set service-account-key "$YC_KEY_TEST"
+    - yc config set cloud-id "$YC_CLOUD_ID"
+    - yc config set folder-id "$YC_FOLDER_ID"
+
+proverka-dostupa:
+  extends: .yc
+  stage: check
+  when: manual
+
+  script:
+    - echo "Проверяю доступ, вариант 11, слово devlab"
+    - yc vpc network list
+
+stend-p2:
+  extends: .yc
+  stage: stand
+  when: manual
+  variables:
+    PREFIX: derevyanko-11
+    GREETING: devlab
+    RUNNER_AFTER_SCRIPT_TIMEOUT: 15m
+  script:
+    - echo "Стенд второй работы из пайплайна, вариант 11, префикс $PREFIX, слово $GREETING"
+    - ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 -q
+    - bash work-02/part_2/create.sh
+    - bash work-02/check-lb.sh
+  after_script:
+    - export PATH=/usr/local/bin:$PATH
+    - echo "Уборка стенда, префикс $PREFIX"
+    - bash work-02/part_2/destroy.sh

@@ -1,2 +1,12 @@
 ./vscode
 cloud-init.yaml
+
+# ключи и секреты в репозиторий не попадают
+*key*.json
+*.pem
+*.key
+.env
+
+# служебное
+*.log
+*.tmp

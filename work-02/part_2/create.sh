@@ -25,6 +25,9 @@ echo "==> Файлы настройки из шаблонов"
 SSH_KEY=$(cat ~/.ssh/id_ed25519.pub)
 export APP_PORT GREETING SSH_KEY
 
+# envsubst принимает имена переменных буквально: раскрой мы их заранее,
+# подставлять было бы нечего. Одинарные кавычки здесь верны.
+# shellcheck disable=SC2016
 envsubst '${APP_PORT} ${GREETING} ${SSH_KEY}' \
   < work-02/part_2/cloud-init.tpl.yaml > work-02/part_2/cloud-init.yaml
 
@@ -60,15 +63,17 @@ done
 
 echo "==> Целевая группа"
 
-TARGETS=""
+# Список аргументов собираем массивом: каждая пара «--target значение»
+# остаётся отдельными словами, а кавычки при вызове ничего не ломают.
+TARGETS=()
 for i in $(seq 1 "$VM_COUNT"); do
   idx=$(( (i - 1) % 2 ))
   IP=$(yc compute instance get "$PREFIX-app-$i" --format json \
     | jq -r '.network_interfaces[0].primary_v4_address.address')
-  TARGETS="$TARGETS --target subnet-name=${SUBNETS[$idx]},address=$IP"
+  TARGETS+=(--target "subnet-name=${SUBNETS[$idx]},address=$IP")
 done
 
-yc load-balancer target-group create --name "$PREFIX-tg" $TARGETS
+yc load-balancer target-group create --name "$PREFIX-tg" "${TARGETS[@]}"
 
 
 echo "==> Балансировщик"
