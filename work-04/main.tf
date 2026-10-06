@@ -20,10 +20,12 @@ resource "yandex_compute_instance" "app" {
   zone        = "ru-central1-b"
   platform_id = "standard-v3"
 
+  allow_stopping_for_update = true
+
   resources {
     cores         = 2
     core_fraction = 20
-    memory        = 2
+    memory        = 4
   }
 
   scheduling_policy {
