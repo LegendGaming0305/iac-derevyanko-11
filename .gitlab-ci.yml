@@ -67,3 +67,16 @@ stend-p2:
     - export PATH=/usr/local/bin:$PATH
     - echo "Уборка стенда, префикс $PREFIX"
     - bash work-02/part_2/destroy.sh
+
+.terraform:
+  image: hashicorp/terraform:1.16
+  before_script:
+    - terraform -chdir=hw-02 -backend=false
+
+terraform-lint:
+  extends: .terraform
+  stage: lint
+  
+  script:
+    - terraform fmt -check -diff -recursive
+  
