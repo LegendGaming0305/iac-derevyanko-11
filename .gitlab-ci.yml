@@ -79,4 +79,13 @@ terraform-lint:
 
   script:
     - terraform -chdir=hw-02 fmt -check -diff -recursive
-  
+
+terraform-validate:
+  extends: .terraform
+  stage: check
+
+  before_script:
+    - terraform -chdir=hw-02 init -backend=false
+
+  script:
+    - terraform -chdir=hw-02 validate
