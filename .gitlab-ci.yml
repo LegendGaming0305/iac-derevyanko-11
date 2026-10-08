@@ -73,13 +73,10 @@ stend-p2:
     name: hashicorp/terraform:1.16
     entrypoint: [""]
   
-  before_script:
-    - terraform -chdir=hw-02 -backend=false
-
 terraform-lint:
   extends: .terraform
   stage: lint
 
   script:
-    - terraform fmt -check -diff -recursive
+    - terraform fmt -check -diff -recursive -chdir=hw-02 -backend=false
   
