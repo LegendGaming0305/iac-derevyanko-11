@@ -69,8 +69,10 @@ stend-p2:
     - bash work-02/part_2/destroy.sh
 
 .terraform:
-  image: hashicorp/terraform:1.16
-  entrypoint: [""]
+  image: 
+    name: hashicorp/terraform:1.16
+    entrypoint: [""]
+  
   before_script:
     - terraform -chdir=hw-02 -backend=false
 
