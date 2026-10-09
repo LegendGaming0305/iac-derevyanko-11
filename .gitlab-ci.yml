@@ -67,3 +67,39 @@ stend-p2:
     - export PATH=/usr/local/bin:$PATH
     - echo "Уборка стенда, префикс $PREFIX"
     - bash work-02/part_2/destroy.sh
+
+.terraform:
+  image: 
+    name: hashicorp/terraform:1.16
+    entrypoint: [""]
+  
+terraform-lint:
+  extends: .terraform
+  stage: lint
+
+  script:
+    - terraform -chdir=hw-02 fmt -check -diff -recursive
+
+terraform-validate:
+  extends: .terraform
+  stage: check
+
+  before_script:
+    - |
+      cat > /tmp/terraformrc <<'EOF'
+      provider_installation {
+        network_mirror {
+          url     = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
+      }
+      EOF
+    - export TF_CLI_CONFIG_FILE=/tmp/terraformrc
+
+    - terraform -chdir=hw-02 init -backend=false
+
+  script:
+    - terraform -chdir=hw-02 validate
