@@ -91,7 +91,7 @@ data "cloudru_evolution_compute_image_collection" "all" {
 
 
 resource "cloudru_evolution_compute_external_ip" "web" {
-  count = 2
+  count = 3
 
   project_id = local.project_id
   name       = "derevyanko-11-hw2-web-${count.index + 1}-ip"
@@ -99,7 +99,7 @@ resource "cloudru_evolution_compute_external_ip" "web" {
 }
 
 resource "cloudru_evolution_compute_interface" "web" {
-  count = 2
+  count = 3
 
   project_id = local.project_id
   name       = "derevyanko-11-hw2-web-${count.index + 1}-nic"
@@ -120,7 +120,7 @@ resource "cloudru_evolution_compute_interface" "web" {
 }
 
 resource "cloudru_evolution_compute_disk" "boot" {
-  count = 2
+  count = 3
 
   project_id = local.project_id
   name       = "derevyanko-11-hw2-web-${count.index + 1}-boot"
@@ -139,7 +139,7 @@ resource "cloudru_evolution_compute_disk" "boot" {
 
 
 resource "cloudru_evolution_compute_vm" "web" {
-  count = 2
+  count = 3
 
   project_id  = local.project_id
   name        = "derevyanko-11-hw2-web-${count.index + 1}"
