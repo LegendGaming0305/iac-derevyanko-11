@@ -1,0 +1,10 @@
+prefix       = "derevyanko-11"
+zone         = "ru-central1-d"
+subnet_cidr  = "10.21.1.0/24"
+app_port     = 8033
+disk_size    = 20
+vm_count     = 2
+image_family = "debian-12"
+greeting     = "devlab"
+env          = "test"
+open_ports   = [22, 8033]
