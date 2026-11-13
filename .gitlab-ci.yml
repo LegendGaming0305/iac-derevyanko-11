@@ -91,11 +91,11 @@ terraform-validate:
       cat > /tmp/terraformrc <<'EOF'
       provider_installation {
         network_mirror {
-          url     = "https://terraform-mirror.yandexcloud.net/"
-          include = ["registry.terraform.io/*/*"]
+          url     = "https://evo-tf-provider-generic.ar.cloud.ru/"
+          include = ["cloudru/*"]
         }
         direct {
-          exclude = ["registry.terraform.io/*/*"]
+          exclude = ["cloudru/*"]
         }
       }
       EOF
