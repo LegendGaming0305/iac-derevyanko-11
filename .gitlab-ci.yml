@@ -6,6 +6,8 @@ stages:
   - lint
   - check
   - stand
+  - plan
+  - apply
 
 shellcheck:
   stage: check
@@ -103,3 +105,45 @@ terraform-validate:
 
   script:
     - terraform -chdir=hw-02 validate
+
+.tf-state:
+  image:
+    name: hashicorp/terraform:1.15.8
+    entrypoint: [""]
+  before_script:
+    - cd work-06
+
+    - export YC_SERVICE_ACCOUNT_KEY_FILE="$YC_KEY_TEST"
+
+    - |
+      cat > /tmp/terraformrc <<EOF
+      provider_installation {
+        network_mirror {
+          url = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"] 
+        }
+        direct { exclude = ["registry.terraform.io/*/*"] }
+      }
+      EOF
+    - export TF_CLI_CONFIG_FILE=/tmp/terraformrc
+    - terraform init -input=false
+
+plan:
+  extends: .tf-state
+  stage: plan
+  script:
+    - terraform plan -input=false -out=plan.tfplan
+    - terraform show -no-color plan.tfplan
+  artifacts:
+    paths:
+      - work-06/plan.tfplan
+    expire_in: 1 day
+
+apply:
+  extends: .tf-state
+  stage: apply
+  when: manual
+  allow_failure: false
+  resource_group: derevyanko-11-stand
+  script:
+    - terraform apply -input=false plan.tfplan
