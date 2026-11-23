@@ -1,0 +1,61 @@
+data "yandex_vpc_network" "net" {
+  name = "default"
+}
+
+resource "yandex_vpc_subnet" "subnet" {
+  name = "${local.stand}-subnet"
+  zone = var.zone
+
+  network_id     = data.yandex_vpc_network.net.id
+  v4_cidr_blocks = [var.subnet_cidr]
+}
+
+data "yandex_compute_image" "base" {
+  family = var.image_family
+}
+
+resource "yandex_compute_instance" "app" {
+  for_each = toset([for i in range(var.vm_count) : tostring(i + 1)])
+
+  name     = "${local.stand}-app-${each.key}"
+  hostname = "${local.stand}-app-${each.key}"
+
+  zone                      = var.zone
+  platform_id               = "standard-v3"
+  allow_stopping_for_update = true
+
+  resources {
+    cores         = 2
+    core_fraction = 20
+    memory        = 2
+  }
+
+  scheduling_policy {
+    preemptible = true
+  }
+
+  boot_disk {
+    initialize_params {
+      image_id = data.yandex_compute_image.base.id
+      size     = var.disk_size
+      type     = var.disk_type
+    }
+  }
+
+  network_interface {
+    subnet_id          = yandex_vpc_subnet.subnet.id
+    nat                = true
+    security_group_ids = [yandex_vpc_security_group.sg.id]
+  }
+
+  metadata = {
+    user-data = templatefile("${path.module}/cloud-init.tpl.yaml", {
+      SSH_KEY      = var.ssh_public_key
+      APP_PORT     = var.app_port
+      GREETING     = var.greeting
+      WEB_PASSWORD = var.web_password
+    })
+  }
+
+  labels = local.common_labels
+}
