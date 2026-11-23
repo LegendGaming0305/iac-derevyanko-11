@@ -106,7 +106,7 @@ terraform-validate:
   script:
     - terraform -chdir=hw-02 validate
 
-.tf-state:
+.tf-env:
   image:
     name: hashicorp/terraform:1.15.8
     entrypoint: [""]
@@ -165,5 +165,19 @@ apply:test:
       artifacts: true
   variables:
     ENV: test
+  script:
+    - terraform apply -input=false plan.tfplan
+
+apply:sandbox:
+  extends: .tf-env
+  stage: apply
+  when: manual
+  allow_failure: false
+  resource_group: derevyanko-11-sandbox
+  needs:
+    - job: plan:sandbox
+      artifacts: true
+  variables:
+    ENV: sandbox
   script:
     - terraform apply -input=false plan.tfplan
