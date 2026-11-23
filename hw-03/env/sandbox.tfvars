@@ -1,0 +1,12 @@
+prefix         = "derevyanko-11"
+zone           = "ru-central1-d"
+subnet_cidr    = "10.21.1.0/24"
+app_port       = 8033
+disk_size      = 8
+disk_type      = "network-ssd"
+vm_count       = 1
+image_family   = "debian-12"
+greeting       = "devlab"
+env            = "sandbox"
+open_ports     = [22, 8033]
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPmqynRKgk+PqRZoU3zz2uWmGg3mK6ok4thPyOqo00Gn derevyanko-11"
