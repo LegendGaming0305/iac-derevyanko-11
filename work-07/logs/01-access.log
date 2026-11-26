@@ -1,0 +1,55 @@
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible --version
+ansible [core 2.20.1]
+  config file = /home/student/iac-derevyanko-11/work-07/ansible.cfg
+  configured module search path = ['/home/student/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python3/dist-packages/ansible
+  ansible collection location = /home/student/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/bin/ansible
+  python version = 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] (/usr/bin/python3)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.3 (with libyaml v0.2.5)
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible-inventory --graph
+@all:
+  |--@ungrouped:
+  |--@web:
+  |  |--web-1
+  |  |--web-2
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible web -m ansible.builtin.ping
+web-2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+web-1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+
+on*'
+web-1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_distribution": "Ubuntu",
+        "ansible_distribution_file_parsed": true,
+        "ansible_distribution_file_path": "/etc/os-release",
+        "ansible_distribution_file_variety": "Debian",
+        "ansible_distribution_major_version": "24",
+        "ansible_distribution_release": "noble",
+        "ansible_distribution_version": "24.04"
+    },
+    "changed": false
+}
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible web -m ansible.builtin.setup -a 'filter=ansible_hostname'
+web-1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_hostname": "derevyanko-11-web-1"
+    },
+    "changed": false
+}
+web-2 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_hostname": "derevyanko-11-web-2"
+    },
+    "changed": false
+}

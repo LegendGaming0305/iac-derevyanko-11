@@ -1,0 +1,5 @@
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsS http://$IP1:8033/
+MANUAL-CHANGE
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsS --max-time 5 http://$IP2:8033/
+curl: (7) Failed to connect to 153.51.171.184 port 8033 after 23 ms: Could not connect to server

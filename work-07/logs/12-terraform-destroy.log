@@ -1,0 +1,15 @@
+yandex_compute_instance.web["web-1"]: Destroying... [id=fv4djg2ofcki9fpb6t6o]
+yandex_compute_instance.web["web-2"]: Destroying... [id=fv40kjk0g0vc3968qg12]
+yandex_compute_instance.web["web-2"]: Still destroying... [id=fv40kjk0g0vc3968qg12, 00m10s elapsed]
+yandex_compute_instance.web["web-1"]: Still destroying... [id=fv4djg2ofcki9fpb6t6o, 00m10s elapsed]
+yandex_compute_instance.web["web-1"]: Still destroying... [id=fv4djg2ofcki9fpb6t6o, 00m20s elapsed]
+yandex_compute_instance.web["web-2"]: Still destroying... [id=fv40kjk0g0vc3968qg12, 00m20s elapsed]
+yandex_compute_instance.web["web-2"]: Destruction complete after 26s
+yandex_compute_instance.web["web-1"]: Still destroying... [id=fv4djg2ofcki9fpb6t6o, 00m30s elapsed]
+yandex_compute_instance.web["web-1"]: Destruction complete after 33s
+yandex_vpc_subnet.subnet: Destroying... [id=fl8ghpfeeakgva8fbds0]
+yandex_vpc_security_group.web: Destroying... [id=enp9mo36e9nph0cdv3om]
+yandex_vpc_security_group.web: Destruction complete after 1s
+yandex_vpc_subnet.subnet: Destruction complete after 2s
+
+Destroy complete! Resources: 4 destroyed.
