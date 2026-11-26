@@ -1,0 +1,7 @@
+prefix: derevyanko-11
+app_port: 8033
+greeting: devlab
+env: test
+page_revision: "2"
+owner_name: root
+group_name: root

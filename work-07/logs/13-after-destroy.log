@@ -1,0 +1,25 @@
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ terraform state list
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ yc compute instance list
++----+------+---------+--------+-------------+-------------+
+| ID | NAME | ZONE ID | STATUS | EXTERNAL IP | INTERNAL IP |
++----+------+---------+--------+-------------+-------------+
++----+------+---------+--------+-------------+-------------+
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ yc compute disk list
++----+------+------+------+--------+--------------+-----------------+-------------+
+| ID | NAME | SIZE | ZONE | STATUS | INSTANCE IDS | PLACEMENT GROUP | DESCRIPTION |
++----+------+------+------+--------+--------------+-----------------+-------------+
++----+------+------+------+--------+--------------+-----------------+-------------+
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ yc vpc address list
++----+------+---------+----------+------+
+| ID | NAME | ADDRESS | RESERVED | USED |
++----+------+---------+----------+------+
++----+------+---------+----------+------+
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ yc vpc network list
++----------------------+---------+
+|          ID          |  NAME   |
++----------------------+---------+
+| enphvigj8sg4i5u2k63t | default |
++----------------------+---------+

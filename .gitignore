@@ -8,13 +8,13 @@ cloud-init.yaml
 .env
 
 # служебное
-*.log
 *.tmp
 
 *.tfstate
 *.tfstate.*
 .terraform/
 *.auto.tfvars
+*.tfplan
 
 venv
 .venv

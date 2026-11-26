@@ -1,0 +1,175 @@
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible-playbook site.yml --check --diff
+
+PLAY [Настроить веб-серверы] ********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Установить nginx] *************************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Подготовить каталог страницы] *************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Сформировать страницу] ********************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Настроить nginx] **************************************************************************************************
+--- before: /etc/nginx/nginx.conf
++++ after: /home/student/.ansible/tmp/ansible-local-16995s3kus25a/tmpe727cinb/nginx.conf.j2
+@@ -15,7 +15,7 @@
+         root /var/www/html;
+         index index.html;
+         charset utf-8;
+-        add_header X-Iac-Config "managed-v1" always;
++        add_header X-Iac-Config "managed-v2" always;
+         location / {
+             try_files $uri $uri/ =404;
+         }
+
+changed: [web-2]
+--- before: /etc/nginx/nginx.conf
++++ after: /home/student/.ansible/tmp/ansible-local-16995s3kus25a/tmpya9oe3sn/nginx.conf.j2
+@@ -15,7 +15,7 @@
+         root /var/www/html;
+         index index.html;
+         charset utf-8;
+-        add_header X-Iac-Config "managed-v1" always;
++        add_header X-Iac-Config "managed-v2" always;
+         location / {
+             try_files $uri $uri/ =404;
+         }
+
+changed: [web-1]
+
+TASK [Запустить nginx и включить автозапуск] ****************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+RUNNING HANDLER [Перезагрузить nginx] ***********************************************************************************
+changed: [web-2]
+changed: [web-1]
+
+PLAY RECAP **************************************************************************************************************
+web-1                      : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-2                      : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsSI http://$IP1:8033/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 26 Nov 2026 19:40:39 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 318
+Last-Modified: Thu, 26 Nov 2026 19:37:20 GMT
+Connection: keep-alive
+ETag: "6b088a70-13e"
+X-Iac-Config: managed-v1
+Accept-Ranges: bytes
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsSI http://$IP2:8033/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 26 Nov 2026 19:40:48 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 318
+Last-Modified: Thu, 26 Nov 2026 19:37:20 GMT
+Connection: keep-alive
+ETag: "6b088a70-13e"
+X-Iac-Config: managed-v1
+Accept-Ranges: bytes
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible-playbook site.yml
+
+PLAY [Настроить веб-серверы] ********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [Установить nginx] *************************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Подготовить каталог страницы] *************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Сформировать страницу] ********************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Настроить nginx] **************************************************************************************************
+changed: [web-2]
+changed: [web-1]
+
+TASK [Запустить nginx и включить автозапуск] ****************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+RUNNING HANDLER [Перезагрузить nginx] ***********************************************************************************
+changed: [web-2]
+changed: [web-1]
+
+PLAY RECAP **************************************************************************************************************
+web-1                      : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-2                      : ok=7    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsSI http://$IP1:8033/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 26 Nov 2026 19:41:13 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 318
+Last-Modified: Thu, 26 Nov 2026 19:37:20 GMT
+Connection: keep-alive
+ETag: "6b088a70-13e"
+X-Iac-Config: managed-v2
+Accept-Ranges: bytes
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ curl -fsSI http://$IP2:8033/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 26 Nov 2026 19:41:16 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 318
+Last-Modified: Thu, 26 Nov 2026 19:37:20 GMT
+Connection: keep-alive
+ETag: "6b088a70-13e"
+X-Iac-Config: managed-v2
+Accept-Ranges: bytes
+
+student@DESKTOP-:~/iac-derevyanko-11/work-07$ ansible-playbook site.yml
+
+PLAY [Настроить веб-серверы] ********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [Установить nginx] *************************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Подготовить каталог страницы] *************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [Сформировать страницу] ********************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Настроить nginx] **************************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [Запустить nginx и включить автозапуск] ****************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+PLAY RECAP **************************************************************************************************************
+web-1                      : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-2                      : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
