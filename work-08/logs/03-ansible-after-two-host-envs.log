@@ -1,0 +1,145 @@
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-inventory --graph
+@all:
+  |--@ungrouped:
+  |--@web:
+  |  |--@sandbox:
+  |  |  |--web-1
+  |  |--@test:
+  |  |  |--web-2
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-inventory --host web-1
+{
+    "ansible_host": "153.51.173.122",
+    "ansible_ssh_private_key_file": "~/.ssh/id_ed25519",
+    "ansible_user": "student",
+    "app_port": 8033,
+    "env": "sandbox",
+    "greeting": "devlab",
+    "group_name": "root",
+    "owner_name": "root",
+    "page_revision": "1",
+    "prefix": "derevyanko-11"
+}
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-inventory --host web-2
+{
+    "ansible_host": "84.201.168.145",
+    "ansible_ssh_private_key_file": "~/.ssh/id_ed25519",
+    "ansible_user": "student",
+    "app_port": 8033,
+    "env": "test",
+    "greeting": "devlab",
+    "group_name": "root",
+    "owner_name": "root",
+    "page_revision": "1",
+    "prefix": "derevyanko-11"
+}
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-playbook site.yml --limit sandbox --list-hosts
+
+playbook: site.yml
+
+  play #1 (web): Настроить веб-серверы  TAGS: []
+    pattern: ['web']
+    hosts (1):
+      web-1
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-playbook site.yml --limit test --list-hosts
+
+playbook: site.yml
+
+  play #1 (web): Настроить веб-серверы  TAGS: []
+    pattern: ['web']
+    hosts (1):
+      web-2
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-playbook site.yml
+
+PLAY [Настроить веб-серверы] ********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Установить nginx] *****************************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [nginx : Подготовить каталог страницы] *****************************************************************************
+ok: [web-2]
+ok: [web-1]
+
+TASK [nginx : Сформировать страницу] ************************************************************************************
+changed: [web-1]
+changed: [web-2]
+
+TASK [nginx : Настроить nginx] ******************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Запустить nginx и включить автозапуск] ********************************************************************
+ok: [web-1]
+ok: [web-2]
+
+PLAY RECAP **************************************************************************************************************
+web-1                      : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-2                      : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ ansible-playbook site.yml
+
+PLAY [Настроить веб-серверы] ********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Установить nginx] *****************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Подготовить каталог страницы] *****************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Сформировать страницу] ************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Настроить nginx] ******************************************************************************************
+ok: [web-1]
+ok: [web-2]
+
+TASK [nginx : Запустить nginx и включить автозапуск] ********************************************************************
+ok: [web-1]
+ok: [web-2]
+
+PLAY RECAP **************************************************************************************************************
+web-1                      : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-2                      : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ curl -fsS http://$IP1:8033/
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>derevyanko-11</title></head>
+<body>
+<h1>devlab</h1>
+<p>Префикс: derevyanko-11</p>
+<p>Окружение: sandbox</p>
+<p>Узел: web-1</p>
+<p>Системное имя узла: derevyanko-11-web-1</p>
+<p>Редакция: 1</p>
+</body>
+</html>
+
+student@DESKTOP-:~/iac-derevyanko-11/work-08$ curl -fsS http://$IP2:8033/
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>derevyanko-11</title></head>
+<body>
+<h1>devlab</h1>
+<p>Префикс: derevyanko-11</p>
+<p>Окружение: test</p>
+<p>Узел: web-2</p>
+<p>Системное имя узла: derevyanko-11-web-2</p>
+<p>Редакция: 1</p>
+</body>
+</html>
