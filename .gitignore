@@ -18,3 +18,5 @@ cloud-init.yaml
 
 venv
 .venv
+
+work-08/terraform.tfvars

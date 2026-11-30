@@ -1,0 +1,31 @@
+---
+- name: Настроить веб-серверы
+  hosts: web
+  become: true
+  gather_facts: true
+  roles:
+    - nginx
+
+  post_tasks:
+    - name: Получить страницу после настройки nginx
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/"
+        method: GET
+        status_code: 200
+        return_content: true
+      register: page_response
+      changed_when: false
+      when: not ansible_check_mode
+      tags: [content]
+
+    - name: Проверить маркеры страницы
+      ansible.builtin.assert:
+        that:
+          - "('<p>Префикс: ' ~ (prefix | e) ~ '</p>') in page_response.content"
+          - "('<h1>' ~ (greeting | e) ~ '</h1>') in page_response.content"
+          - "('<p>Окружение: ' ~ (env | e) ~ '</p>') in page_response.content"
+          - "('<p>Узел: ' ~ (inventory_hostname | e) ~ '</p>') in page_response.content"
+          - "('<p>Системное имя узла: ' ~ (ansible_facts['hostname'] | e) ~ '</p>') in page_response.content"
+          - "('<p>Редакция: ' ~ (page_revision | string | e) ~ '</p>') in page_response.content"
+      when: not ansible_check_mode
+      tags: [content]
