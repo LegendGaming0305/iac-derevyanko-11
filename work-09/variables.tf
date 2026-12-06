@@ -26,3 +26,12 @@ variable "ssh_public_key" {
   description = "Открытый SSH-ключ управляющего компьютера"
   type        = string
 }
+
+variable "admin_cidr" {
+  description = "Адрес, с которого разрешён SSH, в виде x.x.x.x/32"
+  type        = string
+  validation {
+    condition     = can(cidrhost(var.admin_cidr, 0)) && endswith(var.admin_cidr, "/32")
+    error_message = "Нужен один адрес: x.x.x.x/32."
+  }
+}

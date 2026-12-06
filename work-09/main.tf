@@ -13,14 +13,18 @@ resource "yandex_vpc_security_group" "web" {
   name       = "${var.prefix}-work-09-sg"
   network_id = data.yandex_vpc_network.existing.id
 
-  dynamic "ingress" {
-    for_each = toset([22, var.app_port])
+  # 22 — только с адреса администратора: через него Ansible настраивает машины
+  ingress {
+    protocol       = "TCP"
+    port           = 22
+    v4_cidr_blocks = [var.admin_cidr]
+  }
 
-    content {
-      protocol       = "TCP"
-      port           = ingress.value
-      v4_cidr_blocks = ["0.0.0.0/0"]
-    }
+  # Порт сервиса
+  ingress {
+    protocol       = "TCP"
+    port           = var.app_port
+    v4_cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
@@ -34,6 +38,9 @@ data "yandex_compute_image" "ubuntu" {
 }
 
 resource "yandex_compute_instance" "web" {
+  # checkov:skip=CKV_YC_2: публичный адрес нужен — через него Ansible настраивает
+  # машины, а пользователи открывают страницу. Снаружи открыт только порт
+  # приложения, 22 — с адреса администратора. Стенд сносится в конце работы.
   for_each    = toset(["web-1", "web-2"])
   name        = "${var.prefix}-work-09-${each.key}"
   hostname    = "${var.prefix}-${each.key}"

@@ -20,3 +20,4 @@ venv
 .venv
 
 work-08/terraform.tfvars
+roles.log
