@@ -74,7 +74,7 @@ stend-p2:
   image: 
     name: hashicorp/terraform:1.16
     entrypoint: [""]
-  before-script:
+  before_script:
     - |
       cat > /tmp/terraformrc <<'EOF'
       provider_installation {
