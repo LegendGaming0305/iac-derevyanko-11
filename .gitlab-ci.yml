@@ -74,6 +74,20 @@ stend-p2:
   image: 
     name: hashicorp/terraform:1.16
     entrypoint: [""]
+  before-script:
+    - |
+      cat > /tmp/terraformrc <<'EOF'
+      provider_installation {
+        network_mirror {
+          url     = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
+      }
+      EOF
+    - export TF_CLI_CONFIG_FILE=/tmp/terraformrc
   
 terraform-lint:
   extends: .terraform
