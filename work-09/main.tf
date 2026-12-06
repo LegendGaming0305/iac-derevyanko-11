@@ -38,7 +38,6 @@ data "yandex_compute_image" "ubuntu" {
 }
 
 resource "yandex_compute_instance" "web" {
-  # checkov:skip=CKV_YC_2: публичный адрес нужен — через него Ansible настраивает
   # машины, а пользователи открывают страницу. Снаружи открыт только порт
   # приложения, 22 — с адреса администратора. Стенд сносится в конце работы.
   for_each    = toset(["web-1", "web-2"])
