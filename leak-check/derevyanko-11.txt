@@ -1,0 +1,2 @@
+# П9, учебная утечка: ключ поддельный, в облаке не действует
+yandex_secret_key = "YCP9-uchebnyy-klyuch-ne-nastoyashchiy-00"
